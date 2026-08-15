@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b1b1b">
+<title>Daily OS — Your Day, Designed</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root{
+    --bg:#1b1b1b;
+    --white:#f5f3ef;
+    --muted:#aaa7a1;
+    --orange:#ff7657;
+    --yellow:#ffb914;
+    --purple:#c989ff;
+    --line:rgba(255,255,255,.10);
+
+    /* dial tokens */
+    --terracotta:#cf6a4a;
+    --teal:#2c8079;
+    --mustard:#e3a530;
+    --track:rgba(255,255,255,.06);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:"DM Sans",sans-serif;
+    overflow:hidden;
+}
+
+button{
+    font:inherit;
+}
+
+
+/* =========================
+   MAIN HERO
+========================= */
+
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    min-height:650px;
+    overflow:hidden;
+    background:#1b1b1b;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:3px;
+    background:var(--orange);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:70px;
+    padding:0 6.5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:20;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:11px;
+    font-weight:500;
+}
+
+.brand-symbol{
+    width:20px;
+    height:20px;
+    position:relative;
+}
+
+.brand-symbol::before,
+.brand-symbol::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:2px;
+    height:20px;
+    background:var(--white);
+    transform:translate(-50%,-50%);
+    border-radius:3px;
+}
+
+.brand-symbol::after{
+    transform:translate(-50%,-50%) rotate(90deg);
+}
+
+.brand-symbol{
+    border-radius:50%;
+}
+
+.header-nav{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    color:#d0cdc7;
+    font-size:9px;
+}
+
+.header-nav a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.login{
+    font-size:9px;
+    color:#d4d0ca;
+}
+
+.header-button{
+    border:0;
+    color:#171717;
+    background:var(--orange);
+    padding:11px 17px;
+    border-radius:22px;
+    font-size:9px;
+    cursor:pointer;
+}
+
+
+/* =========================
+   LEFT CONTENT
+========================= */
+
+.content{
+    position:absolute;
+    left:6.5%;
+    top:50%;
+    transform:translateY(-47%);
+    width:43%;
+    max-width:560px;
+    z-index:5;
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.eyebrow-badge{
+    width:25px;
+    height:25px;
+    display:grid;
+    place-items:center;
+    border-radius:8px;
+    background:var(--orange);
+    color:#171717;
+    font-size:13px;
+    font-weight:700;
+}
+
+.eyebrow span:last-child{
+    text-decoration:underline;
+    text-underline-offset:3px;
+    color:#bab6b0;
+    font-size:9px;
+    font-weight:400;
+}
+
+h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(80px,10vw,135px);
+    line-height:.82;
+    letter-spacing:-.065em;
+    font-weight:500;
+    margin-left:-7px;
+}
+
+.rule{
+    height:1px;
+    width:100%;
+    background:var(--line);
+    margin:34px 0 16px;
+}
+
+.story-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:11px;
+    font-weight:700;
+}
+
+.story-link{
+    font-size:8px;
+    color:#d0ccc6;
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+.description{
+    margin-top:13px;
+    max-width:440px;
+    color:#c0bdb7;
+    font-size:11px;
+    line-height:1.65;
+}
+
+.signature{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:17px;
+}
+
+.avatar{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--yellow);
+    display:grid;
+    place-items:center;
+    color:#181818;
+    font-size:8px;
+    font-weight:700;
+}
+
+.signature-text{
+    font-size:8px;
+    color:#d3d0ca;
+    line-height:1.4;
+}
+
+.signature-text small{
+    color:#85827d;
+    font-size:7px;
+}
+
+.actions{
+    display:flex;
+    gap:9px;
+    margin-top:25px;
+}
+
+.primary,
+.secondary{
+    border:0;
+    border-radius:22px;
+    padding:12px 18px;
+    font-size:8px;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.primary{
+    background:var(--orange);
+    color:#191919;
+}
+
+.secondary{
+    background:#3b3b3b;
+    color:#eee;
+}
+
+.primary:hover,
+.secondary:hover{
+    transform:translateY(-2px);
+}
+
+
+/* =========================
+   RIGHT VISUAL — DAY DIAL
+   A gauge of the day itself: three arcs sized to how
+   long each routine actually runs, a marker for right
+   now, and the time sitting where a clock face would
+   put it.
+========================= */
+
+.visual{
+    position:absolute;
+    right:5.5%;
+    top:50%;
+    transform:translateY(-50%);
+    width:min(45vw,520px);
+    height:480px;
+    z-index:4;
+}
+
+.visual::before{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(44,128,121,.20),transparent 68%);
+    filter:blur(30px);
+    animation:ambient 7s ease-in-out infinite;
+}
+
+.dial-wrap{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:min(380px,86%);
+    aspect-ratio:1/1;
+    z-index:3;
+}
+
+.dial-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:
+        conic-gradient(
+            from -90deg,
+            var(--terracotta) 0deg 70deg,
+            var(--track) 70deg 90deg,
+            var(--teal) 90deg 230deg,
+            var(--track) 230deg 250deg,
+            var(--mustard) 250deg 340deg,
+            var(--track) 340deg 360deg
+        );
+}
+
+.dial-hole{
+    position:absolute;
+    inset:13.5%;
+    border-radius:50%;
+    background:var(--bg);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.dial-marker{
+    position:absolute;
+    inset:0;
+    transform:rotate(-90deg);
+    pointer-events:none;
+    transition:transform 1s ease;
+}
+
+.dial-marker::after{
+    content:"";
+    position:absolute;
+    top:6.5%;
+    left:50%;
+    width:10px;
+    height:10px;
+    margin-left:-5px;
+    margin-top:-5px;
+    border-radius:50%;
+    background:var(--white);
+    box-shadow:0 0 0 4px var(--bg), 0 0 14px rgba(245,243,239,.6);
+    animation:pulseDot 2.6s ease-in-out infinite;
+}
+
+.dial-center{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:6px;
+}
+
+.dial-eyebrow{
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+}
+
+.dial-time{
+    font-family:"Playfair Display",serif;
+    font-size:52px;
+    line-height:.85;
+    letter-spacing:-.04em;
+    font-weight:500;
+}
+
+.dial-date{
+    font-size:8px;
+    color:#8f8c86;
+    max-width:120px;
+    line-height:1.4;
+}
+
+.dial-tag{
+    position:absolute;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:0;
+    border-radius:14px;
+    background:#26221f;
+    padding:9px 13px 9px 11px;
+    cursor:pointer;
+    text-align:left;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
+    transition:transform .25s ease, background .25s ease;
+}
+
+.dial-tag:hover{
+    transform:translateY(-3px);
+}
+
+.tag-index{
+    font-size:8px;
+    font-weight:700;
+    color:var(--bg);
+    background:var(--white);
+    border-radius:50%;
+    width:16px;
+    height:16px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.tag-name{
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    color:var(--white);
+}
+
+.tag-time{
+    display:block;
+    font-size:7px;
+    color:#928f89;
+    margin-top:1px;
+}
+
+.tag-morning{
+    top:2%;
+    left:-9%;
+    border-left:3px solid var(--terracotta);
+}
+
+.tag-office{
+    top:42%;
+    right:-14%;
+    border-left:3px solid var(--teal);
+}
+
+.tag-evening{
+    bottom:4%;
+    left:-4%;
+    border-left:3px solid var(--mustard);
+}
+
+
+/* =========================
+   BOTTOM LOGOS / SIGNALS
+========================= */
+
+.bottom-line{
+    position:absolute;
+    left:6.5%;
+    right:6.5%;
+    bottom:24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:10;
+}
+
+.signal{
+    color:#77736d;
+    font-size:8px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.signal strong{
+    color:#f1eee9;
+    font-size:10px;
+}
+
+.micro-links{
+    display:flex;
+    gap:24px;
+    color:#77736d;
+    font-size:8px;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes ambient{
+    0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.55}
+    50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+}
+
+@keyframes pulseDot{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.55;transform:scale(.8)}
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    body{
+        overflow:auto;
+    }
+
+    .hero{
+        min-height:100svh;
+        height:auto;
+    }
+
+    .header{
+        padding:0 22px;
+        height:64px;
+    }
+
+    .header-nav{
+        display:none;
+    }
+
+    .login{
+        display:none;
+    }
+
+    .header-button{
+        padding:9px 13px;
+        font-size:8px;
+    }
+
+    .content{
+        position:relative;
+        left:auto;
+        top:auto;
+        transform:none;
+        width:auto;
+        max-width:none;
+        margin:0;
+        padding:105px 22px 0;
+        text-align:left;
+    }
+
+    .eyebrow{
+        margin-bottom:17px;
+    }
+
+    h1{
+        font-size:clamp(70px,20vw,105px);
+    }
+
+    .rule{
+        margin-top:25px;
+    }
+
+    .description{
+        font-size:10px;
+        max-width:330px;
+    }
+
+    .signature{
+        margin-top:13px;
+    }
+
+    .actions{
+        margin-top:18px;
+    }
+
+    .visual{
+        position:relative;
+        right:auto;
+        top:auto;
+        transform:none;
+        width:100%;
+        max-width:440px;
+        height:340px;
+        margin:15px auto 60px;
+    }
+
+    .dial-wrap{
+        width:min(270px,80%);
+    }
+
+    .dial-time{
+        font-size:36px;
+    }
+
+    .dial-eyebrow{
+        font-size:7px;
+    }
+
+    .dial-date{
+        font-size:7px;
+        max-width:100px;
+    }
+
+    .dial-tag{
+        padding:7px 10px 7px 9px;
+        border-radius:11px;
+        gap:6px;
+    }
+
+    .tag-index{
+        width:14px;
+        height:14px;
+        font-size:7px;
+    }
+
+    .tag-name{
+        font-size:9px;
+    }
+
+    .tag-time{
+        font-size:6px;
+    }
+
+    .tag-morning{
+        top:-4%;
+        left:-4%;
+    }
+
+    .tag-office{
+        top:40%;
+        right:-10%;
+    }
+
+    .tag-evening{
+        bottom:-2%;
+        left:0;
+    }
+
+    .bottom-line{
+        position:absolute;
+        left:22px;
+        right:22px;
+        bottom:15px;
+    }
+
+    .micro-links{
+        display:none;
+    }
+}
+
+@media(max-width:430px){
+
+    .content{
+        padding-top:100px;
+    }
+
+    h1{
+        font-size:76px;
+    }
+
+    .visual{
+        height:310px;
+    }
+
+    .dial-wrap{
+        width:230px;
+    }
+
+    .tag-morning{
+        left:-2%;
+    }
+
+    .tag-office{
+        right:-6%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .visual::before,
+    .dial-marker::after{
+        animation:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="hero">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-symbol"></div>
+            <span>Daily OS</span>
+        </div>
+
+        <nav class="header-nav">
+            <a href="#morning">Morning</a>
+            <a href="#office">Office</a>
+            <a href="#evening">Evening</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="login">Your Daily System</span>
+
+            <button
+                class="header-button"
+                type="button"
+                onclick="openForm('morning')">
+                Get Started →
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- LEFT HERO -->
+    <section class="content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-badge">✓</span>
+            <strong>3× Daily Check-in</strong>
+            <span>Build the day you want</span>
+        </div>
+
+        <h1>
+            Your<br>
+            Rhythm
+        </h1>
+
+        <div class="rule"></div>
+
+        <div class="story-head">
+            <span>One System. Three Moments.</span>
+            <span class="story-link">Read Your Routine</span>
+        </div>
+
+        <p class="description">
+            Start with intention. Execute with focus.
+            End with reflection. Your morning, office and
+            evening routines — brought together in one
+            simple daily system.
+        </p>
+
+        <div class="signature">
+            <div class="avatar">D</div>
+
+            <div class="signature-text">
+                <strong>Daily OS</strong> &nbsp; / &nbsp; Personal Discipline System
+                <br>
+                <small>Morning · Office · Evening</small>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button
+                class="primary"
+                type="button"
+                onclick="openForm('morning')">
+                Start Morning — It's Free
+            </button>
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="openForm('office')">
+                Open Office Check-in
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT HERO VISUAL — DAY DIAL -->
+    <section class="visual" aria-label="Daily routine check-ins">
+
+        <div class="dial-wrap">
+
+            <div class="dial-ring" aria-hidden="true"></div>
+            <div class="dial-hole" aria-hidden="true"></div>
+            <div class="dial-marker" id="dialMarker" aria-hidden="true"></div>
+
+            <div class="dial-center">
+                <span class="dial-eyebrow">Right Now</span>
+                <span class="dial-time" id="dialTime">--:--</span>
+                <span class="dial-date" id="dialDate">Loading your day…</span>
+            </div>
+
+            <button
+                class="dial-tag tag-morning"
+                id="morning"
+                type="button"
+                aria-label="Open Morning Routine"
+                onclick="openForm('morning')">
+                <span class="tag-index">01</span>
+                <span>
+                    <span class="tag-name">Morning</span>
+                    <span class="tag-time">Start with intention</span>
+                </span>
+            </button>
+
+            <button
+                class="dial-tag tag-office"
+                id="office"
+                type="button"
+                aria-label="Open Office Routine"
+                onclick="openForm('office')">
+                <span class="tag-index">02</span>
+                <span>
+                    <span class="tag-name">Office</span>
+                    <span class="tag-time">Execute with focus</span>
+                </span>
+            </button>
+
+            <button
+                class="dial-tag tag-evening"
+                id="evening"
+                type="button"
+                aria-label="Open Evening Routine"
+                onclick="openForm('evening')">
+                <span class="tag-index">03</span>
+                <span>
+                    <span class="tag-name">Evening</span>
+                    <span class="tag-time">Close the loop</span>
+                </span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM -->
+    <div class="bottom-line">
+
+        <div class="signal">
+            <strong>●</strong> &nbsp; System Active
+        </div>
+
+        <div class="micro-links">
+            <span>DISCIPLINE</span>
+            <span>FOCUS</span>
+            <span>CLARITY</span>
+        </div>
+
+        <div class="signal">
+            03 / Daily Check-ins
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const forms = {
+    morning: "https://forms.gle/DCV7j4Zmyq8fGAGY6",
+    office: "https://forms.gle/umx4W4XepJ6dAvam9",
+    evening: "https://forms.gle/ffL3kHWwFZaLD9297"
+};
+
+function openForm(type){
+    if(!forms[type]) return;
+    window.open(forms[type], "_blank", "noopener,noreferrer");
+}
+
+/* Live clock in the dial center + a marker that shows where
+   "right now" sits on the ring, so the dial reflects the
+   actual moment someone lands on the page. */
+function updateDial(){
+    const now = new Date();
+
+    const timeEl = document.getElementById("dialTime");
+    const dateEl = document.getElementById("dialDate");
+    const markerEl = document.getElementById("dialMarker");
+
+    if(timeEl){
+        timeEl.textContent = now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    }
+
+    if(dateEl){
+        dateEl.textContent = now.toLocaleDateString([], {weekday:"long", month:"short", day:"numeric"});
+    }
+
+    if(markerEl){
+        const dayFraction = (now.getHours() * 60 + now.getMinutes()) / (24 * 60);
+        const angle = dayFraction * 360 - 90;
+        markerEl.style.transform = `rotate(${angle}deg)`;
+    }
+}
+
+updateDial();
+setInterval(updateDial, 30000);
+
+</script>
+
+</body>
+</html>
